@@ -1,0 +1,187 @@
+# Contributing to CyberSecurify
+
+Thanks for helping CyberSecurify grow! Most contributions are **content** (lessons, problems, flashcards and labs), and the formats are designed to be easy to write in plain Markdown.
+
+## Ground rules for content
+
+- **Correct first.** Every formula, number and claim should be checkable. Run the validators (below) and double-check arithmetic in quiz answers. When you cite a paper, name the authors and year.
+- **Teach by doing.** Each lesson should include at least one quiz; most should include a lab or a coding exercise.
+- **Be honest about uncertainty.** AI moves fast. Phrase industry facts (companies, hiring processes, hardware specs, model sizes) as illustrative and approximate, and prefer primary sources. Never promise jobs or outcomes.
+- **Write in your own words.** Don't paste text from papers, books, courses or documentation.
+- **Escape dollar signs** used as currency: write `\$100`, not `$100` (an unescaped `$` starts math). This applies inside exercise test messages too.
+- **No maths in `##` headings** (headings become the table of contents).
+
+## Lessons
+
+Lessons live at `src/content/lessons/<track>/<module>/NN-slug.md` and are ordered by file name within a module. Tracks and modules are declared in `src/content/curriculum.ts`.
+
+```markdown
+---
+id: my-lesson-id            # unique and stable: progress is stored against it
+title: My Lesson Title
+summary: One sentence shown on cards and in search.
+minutes: 15
+xp: 80
+tags: attention, transformers
+added: 0.2.0                 # lessons from the newest version get a NEW badge
+---
+
+Markdown with inline math $\text{softmax}(QK^\top/\sqrt{d})$ and display math:
+
+$$\mathcal L = -\sum_k y_k \log p_k$$
+```
+
+A line that holds nothing but `$$ … $$` is rendered as a centred display equation. Use single `$` for maths inside a sentence.
+
+### Directives
+
+**Callouts**: variants `tip`, `note`, `warning`, `key`, `interview`, `example`, `history`, `formula`. An optional title follows the variant.
+
+```markdown
+:::callout interview Interview insight
+State your assumptions out loud, then quantify them.
+:::
+```
+
+**Embedded labs**: any id from `src/widgets/registry.ts`, with optional JSON props:
+
+```markdown
+:::widget nn-playground
+{"dataset": "moons", "layers": 2, "width": 8, "activation": "relu", "lr": 0.1}
+:::
+```
+
+**Collapsible sections:**
+
+```markdown
+:::reveal Show the derivation
+...
+:::
+```
+
+**Quizzes**: one block can hold several questions:
+
+```markdown
+:::quiz
+Q: Token probabilities are 0.6, 0.25, 0.1 and 0.05. How many tokens does top-p = 0.8 keep?
+= 2
+E: 0.6 alone is below 0.8; 0.6 + 0.25 = 0.85 reaches it.
+
+Q: Which reduce overfitting? (Select all that apply.)
++ More training data
++ Weight decay
+- A larger learning rate
+H: Think about variance.
+E: More data and regularisation reduce variance.
+:::
+```
+
+| Line | Meaning |
+|---|---|
+| `Q:` | Starts a question (the prompt may continue on following lines) |
+| `+ ` / `- ` | Correct / incorrect choice (several `+` lines make it multi-select) |
+| `= value` | Numeric answer. Accepts expressions like `1/6`, `e^-1`, `sqrt(2)`, `12*1024^2`. Optional tolerance: `= 0.155 ~ 0.001` (absolute) or `= 9.53 ~ 1%` (relative). Default tolerance is 0.5% relative. |
+| `H:` | Optional hint |
+| `E:` | Explanation shown after answering |
+
+Choices are displayed in a stable shuffled order (numeric choices are sorted; "…of the above" stays last).
+
+**Coding exercises** (Python, run in Pyodide). NumPy and pandas are preloaded; other bundled packages such as scikit-learn, SciPy, `sqlite3` and matplotlib load automatically when imported. PyTorch isn't available in the browser: link a Colab notebook in `notebooks/` instead. Figures shown with `plt.show()` appear under the output.
+
+```markdown
+:::exercise
+id: nn-relu
+title: ReLU and its gradient
+--- prompt
+Write `relu(x)` and `relu_grad(x)` for NumPy arrays.
+--- starter
+import numpy as np
+def relu(x):
+    pass
+def relu_grad(x):
+    pass
+--- solution
+import numpy as np
+def relu(x):
+    return np.maximum(x, 0)
+def relu_grad(x):
+    return (np.asarray(x) > 0).astype(float)
+--- tests
+import numpy as np
+assert np.allclose(relu([-1.0, 2.0]), [0.0, 2.0]), "Negative inputs become 0"
+assert np.allclose(relu_grad([-1.0, 2.0]), [0.0, 1.0]), "The gradient is 1 where the input is positive"
+--- hint
+`np.maximum` works element-wise.
+:::
+```
+
+Tests are plain Python `assert`s with helpful messages; the learner sees the message of the first failing assert. Make sure the **starter fails** and the **solution passes**: `npm run check:exercises` verifies both. Use fixed random seeds so tests are deterministic, and keep runtimes to a few seconds.
+
+## Practice problems
+
+Problems live in `src/content/problems/NN-topic.md` (topics are listed in `PROBLEM_TOPICS` in `curriculum.ts`):
+
+```markdown
+:::problem
+id: napkin-70b-weights
+title: Weights of a 70B Model
+difficulty: 1                 # 1 Easy · 2 Medium · 3 Hard · 4 Expert
+tags: memory, inference
+answer: 140                   # numeric answer (expression allowed); omit for open-ended problems
+tolerance: 1%                 # optional: absolute, or relative like 1%
+source: CyberSecurify
+--- prompt
+How many gigabytes do the weights of a 70-billion-parameter model take in 16-bit precision?
+--- hint
+16 bits is 2 bytes per parameter.
+--- solution
+Full worked solution.
+:::
+```
+
+- **Multiple choice:** add a `--- choices` section with `+`/`-` lines (exactly one `+`).
+- **Open-ended** (explain your reasoning): omit `answer`; learners reveal the solution and self-grade.
+- **Coding challenges:** add `--- starter`, `--- reference` (the reference solution code) and `--- tests` sections.
+
+Mock interviews draw from numeric and multiple-choice problems of difficulty 1 to 3, so keep each topic stocked with gradable questions.
+
+## Flashcards
+
+Decks live in `src/content/flashcards/NN-name.md`:
+
+```markdown
+---
+id: transformers-llms
+title: Transformers & LLMs
+description: Attention, positions, scaling and post-training.
+icon: MessagesSquare
+---
+
+Q: Scaled dot-product attention
+A: $\text{softmax}(QK^\top/\sqrt{d_k})\,V$.
+```
+
+Card progress is keyed on the deck id and the question text, so rewording a question resets that card's schedule.
+
+## Labs
+
+1. Add metadata (id, title, description, category, experiments, related lesson ids) to `src/widgets/registry.ts`.
+2. Put any maths in `src/lib/ml/` with unit tests in `tests/`, then implement the component in the appropriate `src/widgets/labs/*.tsx` file using `LabFrame`, `Plot` and the chart layers in `src/components/charts.tsx`. Accept a `compact` prop for lesson embedding.
+3. Register it in `src/widgets/index.tsx`.
+
+Charts use the categorical palette `SERIES` in fixed order (colour-blind validated), 2px lines, a legend whenever there are two or more series, and a crosshair readout via the `crosshair` prop. Labs must stay honest: if a simplification changes what the learner would see in a real system, say so in the lab's note.
+
+## Notebooks
+
+Colab notebooks in `notebooks/` run real PyTorch. Keep them free of saved outputs, make them work on a CPU, and respect `CYBER_QUICK=1` (smaller models, no downloads) so CI can run them quickly. See [notebooks/README.md](notebooks/README.md).
+
+## Before you open a pull request
+
+```bash
+npm run typecheck
+npm test                    # parses all content, compiles every LaTeX expression, checks quizzes and references
+npm run check:exercises     # runs coding exercises in Pyodide
+npm run dev                 # look at your lesson in the app
+```
+
+Then add a line to `src/content/changelog.md` describing your addition.
