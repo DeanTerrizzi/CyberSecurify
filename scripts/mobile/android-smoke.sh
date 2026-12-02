@@ -37,8 +37,17 @@ for _ in $(seq 1 30); do
   sleep 2
 done
 SIZE=$(adb shell wm size | grep -oE "[0-9]+x[0-9]+" | tail -1)
-adb shell input tap $(( ${SIZE%x*} / 2 )) $(( ${SIZE#*x} / 2 ))
-sleep 4
+TAP_X=$(( ${SIZE%x*} / 2 ))
+TAP_Y=$(( ${SIZE#*x} / 2 ))
+adb shell input tap "$TAP_X" "$TAP_Y"
+# On a slow emulator the on-screen keyboard can take well over 10 seconds to appear, so poll for up to
+# 40 seconds (a single fixed wait made this check flaky), and tap once more in case the first tap was lost.
+for i in $(seq 1 20); do
+  sleep 2
+  capture
+  if grep -q "\[cybersecurify\] code keys shown" "$LOG"; then break; fi
+  if [ "$i" -eq 8 ]; then adb shell input tap "$TAP_X" "$TAP_Y"; fi
+done
 adb exec-out screencap -p > mobile-shots/android-phone-keyboard.png
 capture
 if ! grep -q "\[cybersecurify\] code keys shown" "$LOG"; then
