@@ -443,11 +443,30 @@ export function parseDeck(raw: string, fallbackId: string): { meta: Record<strin
 }
 
 /** Rough check that inline math delimiters are balanced per paragraph (catches unescaped currency "$"). */
+const CODE_SECTIONS = new Set(['starter', 'solution', 'tests', 'reference']);
+
 export function checkMath(text: string, file: string, issues: ContentIssue[]) {
   let fence = false;
   const paragraphs: string[] = [];
   let buf: string[] = [];
+  // Code sections of exercises and coding problems are not Markdown: a $ there is code, not maths.
+  let codeDepth = 0;
+  let section = '';
   for (const line of text.split('\n')) {
+    const open = line.match(/^:::\s*([a-zA-Z][\w-]*)/);
+    if (open && (codeDepth > 0 || open[1] === 'exercise' || open[1] === 'problem')) {
+      codeDepth++;
+      if (codeDepth === 1) section = '';
+    } else if (codeDepth > 0 && line.trim() === ':::') {
+      codeDepth--;
+      if (codeDepth === 0) section = '';
+    }
+    const sec = codeDepth > 0 ? line.match(/^---\s*([a-z][\w-]*)\s*$/i) : null;
+    if (sec) {
+      section = sec[1].toLowerCase();
+      continue;
+    }
+    if (codeDepth > 0 && CODE_SECTIONS.has(section)) continue;
     if (FENCE.test(line)) {
       fence = !fence;
       continue;

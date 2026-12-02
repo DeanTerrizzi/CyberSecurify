@@ -205,7 +205,7 @@ export function CsrfLab(props: WidgetProps) {
           : `<a href="https://bank.example/account/email?email=attacker@evil.example">You won a prize!</a>`}
       </Mono>
       <p className="mt-3 text-sm text-ink-soft">{r.reason}</p>
-      <Note>Modern browsers default cookies without a SameSite attribute to Lax, which stops most CSRF. Defence in depth still means POST-only state changes plus tokens or origin checks.</Note>
+      <Note>Chrome and other Chromium-based browsers treat cookies that have no SameSite attribute as Lax, which blocks most CSRF, but not every browser does, so set it explicitly. Defence in depth still means POST-only state changes plus tokens or origin checks.</Note>
     </LabFrame>
   );
 }
