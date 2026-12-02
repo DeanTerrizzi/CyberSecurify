@@ -25,7 +25,7 @@ for kind in iPhone iPad; do
   sleep 30
   xcrun simctl io "$UDID" screenshot "mobile-shots/ios-$name.png"
   log="mobile-shots/ios-$name-console.txt"
-  # Wait for the in-app self-test: real Python with NumPy, a real scikit-learn model, then the onboarding and
+  # Wait for the in-app self-test: real Python with NumPy, the cryptography package, C on Compiler Explorer, then the onboarding and
   # lab-XP checks (they end when the self-test opens the code editor).
   for _ in $(seq 1 180); do
     if grep -qE "\[cybersecurify\] editor (ready|not found)" "$log"; then break; fi
@@ -36,7 +36,7 @@ for kind in iPhone iPad; do
     tail -20 "$log" || true
     status=1
   elif ! grep -q "\[cybersecurify\] python ok" "$log" || ! grep -q "\[cybersecurify\] crypto ok" "$log" || ! grep -q "\[cybersecurify\] c ok" "$log"; then
-    echo "::error::Python or scikit-learn did not work on the $kind simulator"
+    echo "::error::Python, the cryptography package or C did not work on the $kind simulator"
     grep -E "\[cybersecurify\]" "$log" || true
     status=1
   elif ! grep -q "\[cybersecurify\] onboarding selection visible" "$log" || ! grep -q "\[cybersecurify\] lab xp ok" "$log"; then
@@ -44,7 +44,7 @@ for kind in iPhone iPad; do
     grep -E "\[cybersecurify\]" "$log" || true
     status=1
   else
-    echo "$kind: app started; Python and scikit-learn work; onboarding choices show; labs need a tap before giving XP."
+    echo "$kind: app started; Python, cryptography and C work; onboarding choices show; labs need a tap before giving XP."
   fi
   xcrun simctl shutdown "$UDID" || true
 done

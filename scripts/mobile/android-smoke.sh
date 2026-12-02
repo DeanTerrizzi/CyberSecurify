@@ -22,7 +22,7 @@ sleep 8
 adb exec-out screencap -p > mobile-shots/android-phone-landscape.png
 adb shell settings put system user_rotation 0
 
-# Wait for the in-app self-test (real Python with NumPy, and a real scikit-learn model).
+# Wait for the in-app self-test (real Python with NumPy, the cryptography package, and C on Compiler Explorer).
 for _ in $(seq 1 150); do
   capture
   if grep -qE "\[cybersecurify\] python (ok|failed)" "$LOG" && grep -qE "\[cybersecurify\] crypto (ok|failed)" "$LOG" && grep -qE "\[cybersecurify\] c (ok|failed)" "$LOG"; then break; fi
@@ -73,7 +73,7 @@ if grep -q "\[boot-guard\]" "$LOG" || [ "$READY" -eq 0 ] || [ "$(count "\[cybers
 fi
 grep -oE "\[cybersecurify\] (python|crypto|c) [a-z]+.*" "$LOG" || true
 if ! grep -q "\[cybersecurify\] python ok" "$LOG" || ! grep -q "\[cybersecurify\] crypto ok" "$LOG" || ! grep -q "\[cybersecurify\] c ok" "$LOG"; then
-  echo "::error::Python or scikit-learn did not work in the Android app"
+  echo "::error::Python, the cryptography package or C did not work in the Android app (if both Python and C report a network error, check whether the emulator had internet before suspecting the app)"
   exit 1
 fi
-echo "Android app started, onboarding choices show, labs need a tap before giving XP, the code keys appear above the keyboard, the app came back after being recreated, and Python and scikit-learn work."
+echo "Android app started, onboarding choices show, labs need a tap before giving XP, the code keys appear above the keyboard, the app came back after being recreated, and Python, cryptography and C work."
