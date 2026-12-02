@@ -8,6 +8,14 @@ import { labById } from './registry';
 
 type Loader = () => Promise<Record<string, unknown>>;
 const sandbox: Loader = () => import('./labs/sandbox');
+const terminal: Loader = () => import('./labs/terminal');
+const foundations: Loader = () => import('./labs/foundations');
+const crypto: Loader = () => import('./labs/crypto');
+const crypto2: Loader = () => import('./labs/crypto2');
+const web: Loader = () => import('./labs/web');
+const defense: Loader = () => import('./labs/defense');
+const systems: Loader = () => import('./labs/systems');
+const airisk: Loader = () => import('./labs/airisk');
 
 function from(loader: Loader, name: string): LazyExoticComponent<ComponentType<WidgetProps>> {
   return lazy(async () => {
@@ -19,6 +27,49 @@ function from(loader: Loader, name: string): LazyExoticComponent<ComponentType<W
 export const WIDGETS: Record<string, LazyExoticComponent<ComponentType<WidgetProps>>> = {
   'python-sandbox': from(sandbox, 'PythonSandbox'),
   'c-sandbox': from(sandbox, 'CSandbox'),
+  'shell': from(terminal, 'ShellLab'),
+  'encoding-workbench': from(foundations, 'EncodingWorkbench'),
+  'subnet-calculator': from(foundations, 'SubnetCalculator'),
+  'packet-builder': from(foundations, 'PacketBuilder'),
+  'tcp-handshake': from(foundations, 'TcpHandshake'),
+  'dns-resolution': from(foundations, 'DnsResolver'),
+  'permissions': from(foundations, 'PermissionsCalculator'),
+  'cipher-cracker': from(crypto, 'CipherCracker'),
+  'hash-avalanche': from(crypto, 'HashAvalanche'),
+  'diffie-hellman': from(crypto, 'DiffieHellman'),
+  'password-cracking': from(crypto, 'PasswordCracking'),
+  'ecb-penguin': from(crypto2, 'EcbPenguin'),
+  'padding-oracle': from(crypto2, 'PaddingOracleLab'),
+  'rsa-toy': from(crypto2, 'RsaToy'),
+  'tls-handshake': from(crypto2, 'TlsHandshake'),
+  'cert-chain': from(crypto2, 'CertChain'),
+  'sql-injection': from(web, 'SqlInjection'),
+  'xss-sandbox': from(web, 'XssSandbox'),
+  'csrf': from(web, 'CsrfLab'),
+  'ssrf': from(web, 'SsrfLab'),
+  'idor-api': from(web, 'IdorLab'),
+  'jwt-lab': from(web, 'JwtLab'),
+  'oauth-flow': from(web, 'OAuthFlow'),
+  'firewall-rules': from(defense, 'FirewallRules'),
+  'port-scan': from(defense, 'PortScan'),
+  'ids-rules': from(defense, 'IdsRules'),
+  'log-hunting': from(defense, 'LogHunting'),
+  'attack-mapper': from(defense, 'AttackMapper'),
+  'incident-timeline': from(defense, 'IncidentTimeline'),
+  'ransomware-spread': from(defense, 'RansomwareSpread'),
+  'phishing-analyzer': from(defense, 'PhishingAnalyzer'),
+  'stack-smash': from(systems, 'StackSmash'),
+  'heap-uaf': from(systems, 'HeapUaf'),
+  'asm-stepper': from(systems, 'AsmStepper'),
+  'iam-policy': from(systems, 'IamPolicy'),
+  'ad-attack-path': from(systems, 'AdAttackPath'),
+  'kerberos-flow': from(systems, 'KerberosFlow'),
+  'prompt-injection': from(airisk, 'PromptInjection'),
+  'cvss': from(airisk, 'CvssCalculator'),
+  'risk-matrix': from(airisk, 'RiskMatrix'),
+  'csf-mapper': from(airisk, 'CsfMapper'),
+  'detection-tuning': from(airisk, 'DetectionTuning'),
+  'beacon-detector': from(airisk, 'BeaconDetector'),
 };
 
 export function WidgetLoading() {

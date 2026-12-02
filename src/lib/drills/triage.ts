@@ -211,7 +211,7 @@ export const CASES: TriageCase[] = [
     severity: 'Critical',
     evidence: ['1102  The audit log was cleared  host DC-01  subject CORP\\adm-backup  02:51'],
     context: ['No maintenance is planned on DC-01.', 'Log forwarding to the SIEM kept a copy of events up to 02:50.'],
-    ai: { call: 'escalate', confidence: 0.97, reason: 'Clearing the security log on a domain controller is a defense-evasion technique.' },
+    ai: { call: 'escalate', confidence: 0.97, reason: 'Clearing the security log on a domain controller is a classic way to blind defenders (ATT&CK: Defense Impairment).' },
     answer: 'escalate',
     explanation: 'Nobody clears a domain controller’s security log by accident. Escalate immediately and review the forwarded events from before 02:51; that is why logs are shipped off the box.',
   },
