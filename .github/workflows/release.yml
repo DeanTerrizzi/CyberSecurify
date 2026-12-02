@@ -42,6 +42,8 @@ jobs:
         if: matrix.os == 'windows-latest'
         shell: pwsh
         run: |
+          # Handle Defender's exit codes ourselves rather than letting PowerShell abort on any non-zero code.
+          $PSNativeCommandUseErrorActionPreference = $false
           $mp = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
           if (-not (Test-Path $mp)) { Write-Output '::warning::Microsoft Defender is not available on this runner; skipping the scan.'; exit 0 }
           & $mp -SignatureUpdate | Out-Host
