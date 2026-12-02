@@ -75,6 +75,9 @@ describe('web models', () => {
     expect(simulateFetch('http://169.254.169.254/latest/meta-data/', 'none').internal).toBe(true);
     expect(simulateFetch('http://169.254.169.254/latest/meta-data/', 'blocklist').allowed).toBe(false);
     expect(simulateFetch('http://2130706433/admin', 'blocklist').internal).toBe(true);
+    // The CTF Arena's SSRF challenge: 169.254.169.254 written as one decimal number slips past the blocklist.
+    const bypass = simulateFetch('http://2852039166/latest/meta-data/iam/security-credentials/web-role', 'blocklist');
+    expect(bypass.allowed && bypass.reached).toBe('169.254.169.254');
     expect(simulateFetch('http://2130706433/admin', 'resolve').allowed).toBe(false);
     expect(simulateFetch('http://rebind.attacker.example/admin', 'resolve').internal).toBe(true);
     expect(simulateFetch('http://rebind.attacker.example/admin', 'allowlist').allowed).toBe(false);

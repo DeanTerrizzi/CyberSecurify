@@ -46,7 +46,9 @@ INSERT INTO users VALUES (1, 'admin', '$argon2id$v=19$m=65536,t=3,p=4$ZXhhbXBsZQ
  (2, 'alice', '$argon2id$v=19$m=65536,t=3,p=4$ZXhhbXBsZQ$example-alice-hash', 'user'),
  (3, 'bob', '$argon2id$v=19$m=65536,t=3,p=4$ZXhhbXBsZQ$example-bob-hash', 'user');
 CREATE TABLE products (id INTEGER, name TEXT, price REAL);
-INSERT INTO products VALUES (1, 'Turtle mug', 12.5), (2, 'Shell sticker', 2.0), (3, 'Firewall hoodie', 39.0);`;
+INSERT INTO products VALUES (1, 'Turtle mug', 12.5), (2, 'Shell sticker', 2.0), (3, 'Firewall hoodie', 39.0);
+CREATE TABLE secrets (id INTEGER, note TEXT, flag TEXT);
+INSERT INTO secrets VALUES (1, 'vault code (CTF Arena)', 'CY{un10n_s3l3ct_th3_s3cr3ts}');`;
 
 export function SqlInjection(props: WidgetProps) {
   const [db, setDb] = useState<Database | null>(null);
@@ -246,6 +248,9 @@ export function SsrfLab(props: WidgetProps) {
     >
       <p className="text-sm text-ink-soft">{r.reason}</p>
       {r.allowed && <Mono label="Response the attacker gets back">{r.body}</Mono>}
+      {defense === 'blocklist' && r.allowed && r.reached === '169.254.169.254' && (
+        <div className="mt-3 rounded-xl bg-rose-500/10 p-3 text-sm font-semibold text-bad-ink">You got past the string blocklist to the cloud metadata service. Flag: {'CY{d3c1m4l_1ps_d0dge_bl0ckl1sts}'}</div>
+      )}
       <Note>
         Blocklists lose to alternate spellings of an address (decimal, short or octal forms) and to userinfo tricks. Resolving and checking helps, but DNS rebinding can change the answer between check
         and use. Allowlists, plus IMDSv2 on cloud servers, are the durable fix.
@@ -260,6 +265,7 @@ const INVOICES = [
   { id: 1041, owner: 'alice', amount: '$1,250', item: 'Firewall licence' },
   { id: 1042, owner: 'bob', amount: '$89', item: 'Shell sticker pack' },
   { id: 1043, owner: 'carol', amount: '$14,900', item: 'Incident response retainer' },
+  { id: 1050, owner: 'finance-admin', amount: '$0', item: 'Internal test invoice: CY{0n3_numb3r_aw4y}' },
 ];
 
 export function IdorLab(props: WidgetProps) {
@@ -349,6 +355,9 @@ export function JwtLab(props: WidgetProps) {
         <Mono label="Payload">{d ? JSON.stringify(d.payload, null, 2) : 'malformed'}</Mono>
       </div>
       <p className="mt-3 text-sm text-ink-soft">{v.reason}</p>
+      {v.ok && v.payload?.role === 'admin' && (
+        <div className="mt-3 rounded-xl bg-rose-500/10 p-3 text-sm font-semibold text-bad-ink">Admin panel unlocked with a forged token. Flag: {'CY{w34k_k3ys_f0rg3_t0k3ns}'}</div>
+      )}
       <Note>A JWT is signed, not encrypted: anyone can read the payload. Its safety rests on the server pinning the algorithm and the secret being long and random (or using an asymmetric key).</Note>
     </LabFrame>
   );
