@@ -16,15 +16,15 @@ Release names follow the attack lifecycle.
 
 | Version | What it adds |
 |---|---|
-| **0.2.0 Persistence** | Proof of skill: portfolio projects that export as GitHub repositories (a tested detection pipeline, a documented home-lab build, an incident report), a readiness score for each role and an exam for each track. |
-| **0.3.0 Privilege Escalation** | Real systems: an optional real Linux virtual machine inside the app, more shell scenarios, Windows event-log investigations and a packet capture analysis lab. |
-| **0.4.0 Lateral Movement** | Interview conditions: timed practical assessments, full interview loops for each role, take-home simulations and practice for AI-assisted interview rounds. |
+| **0.2.0 Persistence** | Proof of skill: portfolio projects that export as GitHub repositories (a tested detection pipeline, a documented home-lab build, an incident report), a readiness score for each role, an exam for each track, and Security+ SY0-801 practice exams. |
+| **0.3.0 Privilege Escalation** | Interview conditions: timed practical assessments, full interview loops for each role, take-home simulations and practice for AI-assisted interview rounds. |
+| **0.4.0 Lateral Movement** | Research training: reproducing published vulnerabilities in sandboxed labs, variant hunting, writing advisories, and an open-ended research project that ends in a written report. |
 | **0.5.0 Collection** | Graduate depth: kernel and browser exploitation concepts, mobile and OT/ICS security, side channels, protocol analysis and privacy engineering. |
 | **1.0 Impact** | Job-ready: every area above in place for every role. |
 
 ## Along the way
 
-**More labs**: a Sigma and YARA rule tester against realistic event and sample sets, packet capture analysis, Kerberos delegation abuse, a cloud attack-path graph, OAuth device-code phishing, and a phishing-kit teardown.
+**More labs**: an optional real Linux virtual machine alongside the built-in shell, a Sigma and YARA rule tester against realistic event and sample sets, packet capture analysis, Windows event-log investigations, Kerberos delegation abuse, a cloud attack-path graph, OAuth device-code phishing, and a phishing-kit teardown.
 
 **App features**:
 
