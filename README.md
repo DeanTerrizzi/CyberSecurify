@@ -5,14 +5,14 @@
 <h1 align="center">CyberSecurify</h1>
 
 <p align="center">
-  <b>Learn AI and machine learning by building it, from your first line of NumPy to transformers, GPUs and research.</b><br/>
-  Interactive lessons · hands-on labs · real Python · interview prep · desktop, Android and iPhone/iPad.
+  <b>Learn cybersecurity by doing it: from how networks work to exploitation, detection engineering and AI security.</b><br/>
+  Interactive lessons · hands-on labs · real Python and C · a CTF Arena · interview prep · desktop, Android and iPhone/iPad.
 </p>
 
 <p align="center">
-  <a href="https://github.com/DeanTerrizzi/CyberSecurify/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DeanTerrizzi/CyberSecurify?label=download&color=6366f1"></a>
+  <a href="https://github.com/DeanTerrizzi/CyberSecurify/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/DeanTerrizzi/CyberSecurify?label=download&color=10b981"></a>
   <a href="https://github.com/DeanTerrizzi/CyberSecurify/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/DeanTerrizzi/CyberSecurify/actions/workflows/ci.yml/badge.svg"></a>
-  <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android%20%7C%20iOS-0891b2">
+  <img alt="Platforms" src="https://img.shields.io/badge/platforms-macOS%20%7C%20Windows%20%7C%20Android%20%7C%20iOS-f59e0b">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-34d399"></a>
 </p>
 
@@ -22,43 +22,47 @@
 
 ---
 
-CyberSecurify is a free, open-source app for becoming an **AI or machine learning engineer**. It starts at "what is a model?" and goes all the way to training transformers, serving LLMs, post-training with RLHF and DPO, and reading research, with the interview preparation to get hired at the end. Every concept comes with something to **do**: a quiz, a simulation to play with, a problem to crack, or Python to write and test.
+CyberSecurify is a free, open-source app for becoming a **cybersecurity professional**: SOC analyst, security engineer, AppSec or AI security engineer, penetration tester, GRC specialist or researcher. It starts at "what do security people actually do?" and goes all the way to heap exploitation, Kerberos attacks, detection engineering and securing AI agents, with the interview preparation to get hired at the end. Every concept comes with something to **do**: a quiz, a lab to break things in safely, a flag to capture, or Python and C to write and test.
 
-It's built to make you job-ready. It can't promise you a job, but it covers what employers test, and it makes you practise it.
+It's built to make you job-ready, and to be honest about the job market you're entering. It can't promise you a job, but it covers what employers test, makes you practise it, and tracks how the field is changing.
 
 ## What's inside
 
 | | |
 |---|---|
-| 📚 **116 interactive lessons** | Five tracks: **Input Layer** (foundations), **Hidden Layers** (core ML and deep learning), **The Forge** (engineering: PyTorch internals, training at scale, inference, LLM apps, MLOps, system design), **Latent Space** (research: theory, transformers, generative models, RL, post-training, interpretability) and **Output Layer** (careers). About 39 hours of material with 459 quiz questions. |
-| 🧪 **42 interactive labs** | Train a neural network and watch its decision boundary form, step through gradient descent and optimisers, see vanishing gradients, convolutions, attention heads, a BPE tokenizer, temperature sampling, a 2-D diffusion model, RAG retrieval, GPU memory, the roofline model, parallelism, quantisation, batching, scaling laws, ROC curves, leakage, calibration, drift, Q-learning and bandits. |
-| 🐍 **123 Python exercises** | Implement the real thing (backprop, Adam, attention, k-means, BM25, KV caching, LoRA, DPO, GRPO and more) and get instant feedback from hidden tests. Python runs locally via [Pyodide](https://pyodide.org), with NumPy, pandas, scikit-learn, SciPy and matplotlib. |
-| 🔥 **Real PyTorch on a GPU** | Three Colab notebooks: PyTorch basics, a tiny GPT you train yourself, and a hands-on GPU speed lab. Free GPU, one click from the lessons. See [notebooks/](notebooks/). |
-| 🎯 **175 practice problems** | Probability, maths, ML fundamentals, evaluation, deep learning, transformers and LLMs, LLM apps, generative models, RL, system design, napkin maths, ML coding, algorithms, data and MLOps, with hints and full solutions, plus a daily challenge. |
-| 🎤 **Interview prep** | A **Napkin Math Sprint** (memory, FLOPs, latency and cost estimates), the **Training Run Doctor** (diagnose sick loss curves), a **Metrics & Probability Gauntlet**, a **Tensor Shape Sprint**, and timed **Mock Interviews** for ML engineer, AI engineer, infrastructure, research, data science and system design roles. |
-| 🧠 **Spaced repetition** | 184 flashcards in 12 decks, including "numbers every ML engineer should know" and landmark papers, on a Leitner schedule. |
-| 🌟 **Motivation that works** | XP, levels and ranks, daily goals, streaks, 34 achievements and a friendly robot guide named Shellby. Light and dark themes. |
+| 📚 **124 interactive lessons** | Five tracks: **Guest Access** (foundations), **User Space** (the core disciplines: identity, network defence, web, SOC, incident response, vulnerability management, pentesting, GRC), **Sudo** (engineering: AppSec, detection, cloud, automation, architecture, applied crypto, AI security), **Ring 0** (advanced: memory corruption, reversing, malware, cryptanalysis, Active Directory, hunting, vulnerability research) and **Root Access** (careers). About 37 hours of material with 379 quiz questions. |
+| 🧪 **45 interactive labs** | Inject SQL into a real (in-app) database, trigger XSS and CSRF, forge JWTs, bypass an SSRF blocklist, smash a stack and watch canaries and ASLR stop you, step through x86 assembly, crack passwords and RSA, run a padding oracle, write firewall and IDS rules, hunt through logs with SQL, map an Active Directory attack path, evaluate cloud IAM policies and attack an AI agent with prompt injection. |
+| 🐧 **A Linux shell** | A simulated Linux machine inside the app, with six scenario boxes: first steps, permissions, log hunting, privilege escalation, a writable root cron job and a full incident investigation. |
+| 🐍 **106 coding exercises** | 102 in **Python** (running locally via [Pyodide](https://pyodide.org), with the `cryptography` library and SQLite) and 4 in **C**, compiled on [Compiler Explorer](https://godbolt.org) with AddressSanitizer and UndefinedBehaviorSanitizer. Write a detection, fix an injection, build a fuzzer, parse a PE header, implement Håstad's attack: hidden tests check your work. |
+| 🚩 **CTF Arena** | 41 capture-the-flag challenges across crypto, web, forensics, reversing, Linux and OSINT, several played inside the real labs, plus a daily flag. |
+| 🎯 **183 practice problems** | Networking, systems, crypto, web, network attacks, detection, incident response, identity and cloud, exploitation, malware, GRC, AI security, threat modelling, security napkin maths and coding, with hints and full solutions. |
+| 🎤 **Interview prep** | The **Port & Event ID Sprint**, **Keyspace & Napkin Math**, **Spot the Vulnerability**, an **Alert Triage Desk** where an AI assistant drafts verdicts that are wrong about half the time, **Tabletop** incident exercises, and timed **Mock Interviews** for SOC, security engineering, AppSec, AI security, pentesting, GRC, research and security design. |
+| 📈 **Job Market Radar** | How security work is shifting (fewer postings, a skills squeeze, the rise of AI security), with every figure sourced, refreshed with each release. |
+| 🧠 **Spaced repetition** | 196 flashcards in 12 decks: ports, Windows event IDs, the 15 ATT&CK tactics, the OWASP Top 10s, GRC deadlines and more, on a Leitner schedule. |
+| 🌟 **Motivation that works** | XP, levels, streaks, daily goals, 37 achievements and Shellby, a turtle whose shell is a shield. Light and dark themes. |
 
 ### The curriculum
 
 | Track | Modules |
 |---|---|
-| **Input Layer** · Beginner | Welcome to AI & ML · Python & NumPy for ML · Linear Algebra for ML · Calculus & Optimization · Probability & Information · Statistics & Experiments · The Engineer’s Toolkit |
-| **Hidden Layers** · Intermediate | Supervised Learning · Evaluating Models Honestly · Trees, Ensembles & Classic ML · Unsupervised Learning · Neural Networks from Scratch · Deep Learning Architectures |
-| **The Forge** · Engineering | Build Your Own PyTorch · LLM Engineering · Data & Features for ML · Training at Scale · Inference & Serving · MLOps & Production · ML System Design |
-| **Latent Space** · Advanced | Learning Theory · Probabilistic & Bayesian ML · Transformers & LLMs in Depth · Generative Models · Reinforcement Learning · Post-training & Alignment · Interpretability & Robustness · Research Rigor |
-| **Output Layer** · Career | Breaking Into AI & ML · Interview Mastery · Build Your Edge |
+| **Guest Access** · Beginner | Welcome to Cybersecurity · How Computers Work · Networking Essentials · Linux & the Command Line · Windows & Active Directory Basics · Python for Security · Cryptography Basics · Threats & Security Principles |
+| **User Space** · Intermediate | Identity & Access · Network Security & Defense · Web Application Security · Security Operations · Incident Response & Forensics · Vulnerability Management · Ethical Hacking & Penetration Testing · Governance, Risk & Compliance |
+| **Sudo** · Engineering | Secure Coding & AppSec · Detection Engineering · Cloud & Container Security · Automation & DevSecOps · Security Architecture & Zero Trust · Applied Cryptography · AI Security |
+| **Ring 0** · Advanced | Memory Corruption & Exploitation · Reverse Engineering · Malware Analysis · Cryptanalysis & Post-Quantum · Advanced Web & API Attacks · Active Directory Attack & Defense · Threat Hunting & Intelligence · Vulnerability Research |
+| **Root Access** · Career | Breaking Into Cybersecurity · Interview Mastery · Build Your Edge |
+
+The content tracks current standards: the OWASP Top 10:2025, MITRE ATT&CK v19+ (including the Stealth and Defense Impairment tactics), NIST CSF 2.0, the 2024 post-quantum standards and the new Security+ SY0-801 exam objectives.
 
 ## Screenshots
 
 | | |
 |---|---|
-| ![Lesson with an embedded attention lab](docs/screenshots/lesson.png) | ![Neural network playground](docs/screenshots/lab.png) |
-| **Lessons** with live, embedded labs | **Labs** like the neural network playground |
-| ![Python exercise](docs/screenshots/python.png) | ![Training Run Doctor](docs/screenshots/doctor.png) |
-| **Python exercises** checked by hidden tests | **Training Run Doctor**: diagnose the loss curve |
-| ![Practice problem](docs/screenshots/practice.png) | ![Light theme](docs/screenshots/light.png) |
-| **Practice Arena** with hints and solutions | Light theme, with the 2-D diffusion lab |
+| ![A lesson with an embedded SQL injection lab](docs/screenshots/lesson.png) | ![The stack smashing lab](docs/screenshots/lab.png) |
+| **Lessons** with live, embedded labs | **Labs** like the stack smasher |
+| ![The Linux shell](docs/screenshots/shell.png) | ![A CTF challenge](docs/screenshots/ctf-challenge.png) |
+| **A Linux shell** with self-checking objectives | **CTF Arena** challenges, some played in the labs |
+| ![The Alert Triage Desk](docs/screenshots/triage.png) | ![The Job Market Radar](docs/screenshots/jobs.png) |
+| **Alert Triage Desk**: check the AI's verdicts | **Job Market Radar**: where the work is going |
 
 ## Download
 
@@ -79,11 +83,20 @@ Requires macOS 12 (Monterey) or later, Windows 10 or later, Android 7 or later, 
 - **macOS:** drag CyberSecurify into Applications, then **right-click → Open** the first time. On macOS 15+, open it once, then go to *System Settings → Privacy & Security* and click **Open Anyway**. If macOS reports the app as "damaged", run `xattr -cr /Applications/CyberSecurify.app` in Terminal.
 - **Windows:** if SmartScreen appears, click **More info → Run anyway**.
 - **Android:** open the release page on your phone and download the `.apk`. Android asks you to allow installs from your browser the first time (*Settings → Apps → Special app access → Install unknown apps*). Then open the file and tap **Install**. If Google Play Protect says it doesn't recognise the developer, tap **More details → Install anyway**.
-- **iPhone and iPad:** Apple only lets App Store and TestFlight apps install directly, so the `.ipa` is unsigned. You can sideload it with a tool such as [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) and a free Apple ID (sideloaded apps must be re-signed every 7 days). TestFlight and App Store builds will follow.
+- **iPhone and iPad:** Apple only lets App Store and TestFlight apps install directly, so the `.ipa` is unsigned. You can sideload it with a tool such as [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) and a free Apple ID (sideloaded apps must be re-signed every 7 days).
+
+Each release's files come with SHA-256 checksums so you can verify your download.
 
 **Updates.** Windows installs update automatically in the background. On macOS, Android and iOS, CyberSecurify shows a banner with a download link whenever a new version is released.
 
-**Your data.** Progress is stored locally on your device (on desktop, a JSON file in your user-data folder), with no account and no tracking. Export and import backups from Settings. Python runs locally in a sandbox: its runtime (about 15 MB) is downloaded from the jsDelivr CDN the first time you run code, then cached, and the first scikit-learn exercise downloads about 28 MB more. The Colab notebooks run on Google's servers, under your own Google account, only when you open them.
+**Your data.** Progress is stored locally on your device, with no account and no tracking. Export and import backups from Settings. Everything runs on your device, with two exceptions you control:
+
+- **Python** runs locally in a sandbox, but its runtime is downloaded from the jsDelivr CDN the first time you run code, then cached.
+- **C exercises** are compiled and run on [Compiler Explorer](https://godbolt.org), a free public service. Your code is only sent there after you turn it on in Settings or the first C exercise asks you, so don't paste anything private into C exercises.
+
+## Safety and ethics
+
+Every attack in CyberSecurify happens inside the app's own simulations, against fictional organisations (`*.example` domains and documentation IP ranges). The skills are real, and so are the laws: **only test systems you own or have written permission to test.** The lessons on authorisation, scope and disclosure are part of the curriculum for a reason.
 
 ## Build from source
 
@@ -99,18 +112,16 @@ npm run dev          # Vite dev server + Electron with hot reload
 | Command | What it does |
 |---|---|
 | `npm run dev` | Run the app in development mode |
-| `npm test` | Unit tests for the ML library and drills, plus validation of every lesson, problem and flashcard (including compiling every LaTeX expression) |
-| `npm run check:exercises` | Run every coding exercise's reference solution against its hidden tests in Pyodide, and check each starter fails |
+| `npm test` | Unit tests for the security library, shell, labs and drills, plus validation of every lesson, problem, flashcard and CTF challenge (including compiling every LaTeX expression and cross-checking links, icons and lab settings) |
+| `npm run check:exercises` | Run every coding exercise's reference solution against its hidden tests (Python in Pyodide, C on Compiler Explorer), and check each starter fails |
 | `npm run typecheck` | TypeScript checks for the renderer and the Electron main process |
 | `npm run dist:mac` / `npm run dist:win` | Build installers into `release/` |
-| `npm run screenshots` | Capture screenshots of every main screen with a demo profile |
+| `npm run screenshots` | Capture screenshots of the main screens with a demo profile |
 | `npm run cap:sync` | Build the web app and sync it into the Android and iOS projects |
-
-The notebooks have their own check: `CYBER_QUICK=1 python scripts/run-notebooks.py notebooks/*.ipynb` (needs PyTorch; see [notebooks/README.md](notebooks/README.md)).
 
 ### Tech stack
 
-Electron 43 · React 19 · TypeScript · Vite · Tailwind CSS 4 · Zustand · KaTeX · CodeMirror · Pyodide · Capacitor (Android and iOS) · electron-builder. The labs run on a small TypeScript ML library (`src/lib/ml/`) written for the app, and charts are hand-rolled SVG using a colour palette validated for colour-blind readers.
+Electron 43 · React 19 · TypeScript · Vite · Tailwind CSS 4 · Zustand · KaTeX · CodeMirror · Pyodide · sql.js · Capacitor (Android and iOS) · electron-builder. The labs run on a small TypeScript security library written for the app (`src/lib/sec/`: ciphers, AES, hashing, RSA, PKI, web attack models, firewall and IDS engines, IAM evaluation and more), and the Linux shell is a simulator with its own virtual file system (`src/lib/shell/`).
 
 > Electron is pinned to the 43.x line because Electron 44+ requires macOS 13; staying on 43 keeps macOS 12 supported.
 
@@ -121,33 +132,37 @@ electron/            main process: secure app:// protocol, storage, menus, updat
 src/
   content/           ← the curriculum (plain Markdown!)
     lessons/<track>/<module>/NN-slug.md
-    problems/*.md
-    flashcards/*.md
-    curriculum.ts    tracks & modules
-    changelog.md     shown in-app as "What's new"
+    problems/NN-topic.md
+    flashcards/NN-deck.md
+    ctf/NN-category.md
+    curriculum.ts    tracks, modules, problem topics, CTF categories
+    market.ts        Job Market Radar data, with sources
+    releases.ts      in-app "What's new" highlights
   widgets/           the interactive labs
   pages/             app screens
   components/        UI kit, charts, quiz engine, code exercises
-  lib/               ML library (models, neural nets, language, systems, RL), drills, Python runtime
+  lib/
+    sec/             the security library behind the labs
+    shell/           the Linux shell simulator and its scenarios
+    drills/          interview drill generators
   store/             progress, XP, streaks, achievements, flashcard scheduling
-notebooks/           Colab notebooks with real PyTorch
 android/, ios/       native projects (Capacitor)
 tests/               unit tests and content validation
 ```
 
 ## Contributing content
 
-Lessons, problems and flashcards are **plain Markdown files** with a few small extensions (quizzes, embedded labs, coding exercises). Adding a lesson is as simple as dropping a file into `src/content/lessons/...`. See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the formats and the review checklist, and **[ROADMAP.md](ROADMAP.md)** for what's planned.
+Lessons, problems, flashcards and CTF challenges are **plain Markdown files** with a few small extensions (quizzes, embedded labs, coding exercises, flags). Adding a lesson is as simple as dropping a file into `src/content/lessons/...`. See **[CONTRIBUTING.md](CONTRIBUTING.md)** for the formats and the review checklist, and **[ROADMAP.md](ROADMAP.md)** for what's planned.
 
 ## Releasing an update
 
-1. Add content or features, update `src/content/changelog.md` and the highlights in `src/content/releases.ts`, and bump `version` in `package.json`.
+1. Add content or features, update `src/content/changelog.md`, the highlights in `src/content/releases.ts` and the Job Market Radar in `src/content/market.ts`, and bump `version` in `package.json`.
 2. Commit, then tag and push: `git tag v0.2.0 && git push origin main --tags`.
 3. GitHub Actions builds the macOS, Windows, Android and iOS apps and publishes a GitHub Release. Installed apps detect the new version automatically.
 
 ## Disclaimer
 
-CyberSecurify is an educational project. Company names, hiring processes and interview formats are described for orientation, change over time, and should be confirmed with primary sources. Figures such as hardware specifications and model sizes are approximate and change quickly.
+CyberSecurify is an educational project. Job-market figures come from the cited sources and describe trends, not guarantees. Certification details, regulations and hiring processes change over time; confirm them with primary sources. Company names, people and domains in the lessons and challenges are fictional unless a lesson cites a real public incident.
 
 ## License
 

@@ -108,7 +108,7 @@ export function SqlInjection(props: WidgetProps) {
       }
       stats={
         mode === 'login' ? (
-          <Stat label="Result" value={loggedIn ? `Logged in as ${loggedIn}` : 'Login failed'} tone={loggedIn ? (safe ? 'good' : 'bad') : undefined} />
+          <Stat label={loggedIn ? 'Logged in as' : 'Result'} value={loggedIn ?? 'Login failed'} tone={loggedIn ? (safe ? 'good' : 'bad') : undefined} />
         ) : (
           <Stat label="Rows returned" value={res?.rows.length ?? '…'} />
         )

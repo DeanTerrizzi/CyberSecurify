@@ -28,7 +28,7 @@ export const CURRICULUM: Array<TrackMeta & { modules: ModuleMeta[] }> = [
       { id: 'ga-welcome', title: 'Welcome to Cybersecurity', description: 'What security people actually do, the CIA triad, how attacks unfold, and the law and ethics you must know before touching anything.', icon: 'Compass' },
       { id: 'ga-computers', title: 'How Computers Work', description: 'Binary, hex, encodings, memory and processes: the low-level literacy every attacker and defender relies on.', icon: 'Binary' },
       { id: 'ga-networking', title: 'Networking Essentials', description: 'Layers and packets, IP addressing and subnets, TCP and UDP, ports, DNS and HTTP.', icon: 'Network' },
-      { id: 'ga-linux', title: 'Linux & the Command Line', description: 'Navigate, search and administer Linux from a real shell: files, permissions, processes, services and logs.', icon: 'SquareTerminal' },
+      { id: 'ga-linux', title: 'Linux & the Command Line', description: 'Navigate, search and administer Linux in a built-in practice shell: files, permissions, processes, services and logs.', icon: 'SquareTerminal' },
       { id: 'ga-windows', title: 'Windows & Active Directory Basics', description: 'Windows internals for defenders, the event logs that matter, PowerShell, and the Active Directory every company runs on.', icon: 'Building2' },
       { id: 'ga-python', title: 'Python for Security', description: 'Strings and bytes, files, regular expressions and automation: the scripting every security job now expects.', icon: 'Code' },
       { id: 'ga-crypto', title: 'Cryptography Basics', description: 'Classical ciphers, hashing, symmetric and public-key crypto, password storage and TLS, with ciphers to crack.', icon: 'KeyRound' },

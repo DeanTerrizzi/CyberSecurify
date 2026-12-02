@@ -501,6 +501,12 @@ input[type='number']::-webkit-outer-spin-button {
   margin: 1.2em 0 1.4em;
   overflow-x: auto;
 }
+/* On touch screens the copy button is always visible, so start the code below it. */
+@media (pointer: coarse) {
+  .prose-am pre {
+    padding-top: 3rem;
+  }
+}
 .prose-am table {
   width: 100%;
   border-collapse: separate;

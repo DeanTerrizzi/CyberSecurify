@@ -114,7 +114,8 @@ export function JobMarket() {
       <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {MARKET.stats.map((s) => (
           <Card key={s.label} className="p-4">
-            <div className="font-display text-3xl font-bold text-gradient">{s.value}</div>
+            {/* Declines read as warnings, not as brand-coloured good news. */}
+              <div className={cn('font-display text-3xl font-bold', /^[−-]/.test(s.value) ? 'text-bad-ink' : 'text-gradient')}>{s.value}</div>
             <div className="mt-1 text-sm text-ink-soft">{s.label}</div>
             <div className="mt-2">
               <SourceTag id={s.source} />

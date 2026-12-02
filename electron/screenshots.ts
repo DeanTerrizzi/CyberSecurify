@@ -16,14 +16,21 @@ interface Shot {
 const DEFAULT_SHOTS: Shot[] = [
   { name: 'home', hash: '#/' },
   { name: 'learn', hash: '#/learn' },
-  { name: 'track', hash: '#/learn/hidden-layers' },
-  { name: 'lesson', hash: '#/lesson/attention-intro', wait: 2200 },
+  { name: 'track', hash: '#/learn/user-space' },
+  { name: 'lesson', hash: '#/lesson/injection', wait: 2600, scrollTo: '[data-cy="widget"]' },
+  { name: 'python', hash: '#/lesson/injection', wait: 2200, scrollTo: '[data-cy="exercise"]' },
   { name: 'practice', hash: '#/practice' },
   { name: 'labs', hash: '#/labs' },
-  { name: 'lab', hash: '#/labs/nn-playground', wait: 1800 },
+  { name: 'lab', hash: '#/labs/stack-smash', wait: 1800 },
+  { name: 'shell', hash: '#/labs/shell', wait: 1800 },
+  { name: 'ctf', hash: '#/ctf' },
+  { name: 'ctf-challenge', hash: '#/ctf/ctf-web-union', wait: 2400 },
   { name: 'interview', hash: '#/interview' },
+  { name: 'triage', hash: '#/interview/triage', wait: 1600 },
+  { name: 'jobs', hash: '#/jobs' },
   { name: 'flashcards', hash: '#/flashcards' },
   { name: 'profile', hash: '#/profile' },
+  { name: 'light', hash: '#/labs/ecb-penguin', wait: 2000, theme: 'light' },
 ];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -81,7 +88,7 @@ export async function runScreenshotTour(win: BrowserWindow, outDir: string) {
       const size = image.getSize();
       const resized = size.width > 1600 ? image.resize({ width: Math.round(size.width / 2), quality: 'best' }) : image;
       fs.writeFileSync(path.join(outDir, `${shot.name}.png`), resized.toPNG());
-      const crashed = await win.webContents.executeJavaScript(`document.body.innerText.includes('hit a snag') || document.body.innerText.includes('Lost in latent space')`);
+      const crashed = await win.webContents.executeJavaScript(`document.body.innerText.includes('hit a snag') || document.body.innerText.includes('host unreachable')`);
       console.log(`captured ${shot.name}${crashed ? '  [CRASH OR NOT FOUND]' : ''}`);
     } catch (err) {
       console.error(`failed ${shot.name}:`, err);

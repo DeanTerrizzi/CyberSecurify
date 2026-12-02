@@ -35,6 +35,22 @@ jobs:
         run: npx electron-builder ${{ matrix.target }} --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # A security course quotes attacker techniques (PowerShell cradles, tool names), which antivirus
+      # heuristics can mistake for malware. Scan the Windows installer with Microsoft Defender before
+      # publishing, so a false positive is caught here rather than on a learner's machine.
+      - name: Scan the installer with Microsoft Defender
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          $mp = Join-Path $env:ProgramFiles 'Windows Defender\MpCmdRun.exe'
+          if (-not (Test-Path $mp)) { Write-Output '::warning::Microsoft Defender is not available on this runner; skipping the scan.'; exit 0 }
+          & $mp -SignatureUpdate | Out-Host
+          $target = (Resolve-Path release).Path
+          & $mp -Scan -ScanType 3 -File $target -DisableRemediation | Out-Host
+          $code = $LASTEXITCODE
+          if ($code -eq 2) { Write-Output '::error::Microsoft Defender flagged a file in the Windows build. Check the scan output above before releasing.'; exit 1 }
+          if ($code -ne 0) { Write-Output "::warning::Microsoft Defender exited with code $code; the scan may not have completed." }
+          exit 0
       - uses: actions/upload-artifact@v7
         with:
           name: installers-${{ matrix.os }}
@@ -131,6 +147,11 @@ jobs:
         with:
           path: dist-release
           merge-multiple: true
+      - name: Write SHA-256 checksums
+        run: |
+          cd dist-release
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:

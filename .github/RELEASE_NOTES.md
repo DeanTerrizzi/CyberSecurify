@@ -1,11 +1,12 @@
-## What's new in 0.1.0: First Epoch 🌱
+## What's new in 0.1.0: Initial Access 🚪
 
-The first release of CyberSecurify, a free app for becoming an AI or machine learning engineer.
+The first release of CyberSecurify, a free app for becoming a cybersecurity professional, from foundations to exploitation, detection engineering and AI security.
 
-- **116 interactive lessons** in five tracks: **Input Layer** (foundations), **Hidden Layers** (core ML and deep learning), **The Forge** (PyTorch internals, training at scale, inference, LLM apps, MLOps, system design), **Latent Space** (research: transformers, generative models, RL, post-training, interpretability) and **Output Layer** (careers and interviews).
-- **42 hands-on labs:** neural networks, optimisers, attention, tokenizers, diffusion, RAG, GPU memory, the roofline, scaling laws, calibration, Q-learning and more.
-- **123 Python exercises** with hidden tests (NumPy, pandas, scikit-learn), plus **three Colab notebooks** with real PyTorch on a free GPU, including a tiny GPT you train yourself.
-- **175 practice problems**, **184 flashcards**, interview drills (Napkin Math, Training Run Doctor, Metrics & Probability Gauntlet, Tensor Shape Sprint) and mock interviews for every ML role.
+- **124 interactive lessons** in five tracks: **Guest Access** (foundations), **User Space** (identity, network defence, web, SOC, incident response, vulnerability management, pentesting, GRC), **Sudo** (AppSec, detection, cloud, automation, architecture, applied crypto, AI security), **Ring 0** (memory corruption, reversing, malware, cryptanalysis, Active Directory, hunting, vulnerability research) and **Root Access** (careers and interviews).
+- **45 hands-on labs**, including SQL injection against a real in-app database, JWT forgery, SSRF, a stack smasher, a padding oracle, cloud IAM evaluation and prompt injection against an AI agent, plus a **simulated Linux shell** with six scenarios.
+- **106 coding exercises** with hidden tests: 102 in Python (run locally) and 4 in C (compiled on Compiler Explorer with sanitizers, opt-in).
+- A **CTF Arena** with 41 challenges and a daily flag, **183 practice problems**, **196 flashcards**, interview drills including an **AI-assisted Alert Triage Desk**, and timed mock interviews for every security role.
+- A **Job Market Radar** tracking how security hiring is shifting, with every figure sourced.
 
 ## Download
 
@@ -17,6 +18,8 @@ The first release of CyberSecurify, a free app for becoming an AI or machine lea
 | **Android phones and tablets** | `CyberSecurify-<version>-android.apk` |
 | **iPhone and iPad** | `CyberSecurify-<version>-ios-unsigned.ipa` (sideload, see below) |
 
+`SHA256SUMS.txt` lists a SHA-256 checksum for every file, so you can verify your download (`shasum -a 256 <file>` on macOS, `Get-FileHash <file>` in PowerShell).
+
 ### First launch
 
 The builds are not yet signed with paid Apple or Microsoft certificates, so your OS will ask you to confirm:
@@ -27,5 +30,7 @@ The builds are not yet signed with paid Apple or Microsoft certificates, so your
 - **iPhone and iPad:** Apple only installs App Store and TestFlight apps directly, so this build is unsigned. Install it with a sideloading tool such as [AltStore](https://altstore.io) or [Sideloadly](https://sideloadly.io) using your Apple ID (re-sign it every 7 days).
 
 Windows installs update themselves automatically; on macOS, Android, iPhone and iPad the app shows a banner with a download link when a new version is out.
+
+Everything you attack in CyberSecurify is simulated and fictional. Only test real systems you own or have written permission to test.
 
 See the [changelog](https://github.com/DeanTerrizzi/CyberSecurify/blob/main/src/content/changelog.md) for the full list.
