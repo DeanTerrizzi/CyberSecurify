@@ -273,7 +273,8 @@ export interface IamRequest {
   context: { mfa: boolean; sourceIp: string };
 }
 
-const wild = (pattern: string, value: string) => new RegExp(`^${pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`, 'i').test(value);
+/** IAM wildcard match: `*` is any run of characters, `?` one character. Actions are case-insensitive; resource ARNs are case-sensitive. */
+const wild = (pattern: string, value: string, ignoreCase = false) => new RegExp(`^${pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`, ignoreCase ? 'i' : '').test(value);
 const arr = <T,>(x: T | T[]) => (Array.isArray(x) ? x : [x]);
 
 function conditionHolds(cond: IamStatement['Condition'], ctx: IamRequest['context']): boolean {
@@ -300,7 +301,7 @@ function conditionHolds(cond: IamStatement['Condition'], ctx: IamRequest['contex
  * allows; otherwise the request is implicitly denied.
  */
 export function evaluateIam(statements: IamStatement[], req: IamRequest): { decision: 'Allow' | 'ExplicitDeny' | 'ImplicitDeny'; by?: IamStatement } {
-  const matching = statements.filter((s) => arr(s.Action).some((a) => wild(a, req.action)) && arr(s.Resource).some((r) => wild(r, req.resource)) && conditionHolds(s.Condition, req.context));
+  const matching = statements.filter((s) => arr(s.Action).some((a) => wild(a, req.action, true)) && arr(s.Resource).some((r) => wild(r, req.resource)) && conditionHolds(s.Condition, req.context));
   const deny = matching.find((s) => s.Effect === 'Deny');
   if (deny) return { decision: 'ExplicitDeny', by: deny };
   const allow = matching.find((s) => s.Effect === 'Allow');

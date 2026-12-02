@@ -194,6 +194,9 @@ describe('systems models', () => {
     expect(evaluateIam(policy, { action: 'ec2:DescribeInstances', resource: '*', context: ctx }).decision).toBe('ImplicitDeny');
     expect(evaluateIam(policy, { action: 'ec2:DescribeInstances', resource: '*', context: { ...ctx, sourceIp: '10.1.2.3' } }).decision).toBe('Allow');
     expect(evaluateIam(policy, { action: 'iam:CreateUser', resource: '*', context: ctx }).decision).toBe('ImplicitDeny');
+    // Action names are case-insensitive in AWS; resource ARNs are case-sensitive.
+    expect(evaluateIam(policy, { action: 'S3:getobject', resource: 'arn:aws:s3:::reports/q4.pdf', context: ctx }).decision).toBe('Allow');
+    expect(evaluateIam(policy, { action: 's3:GetObject', resource: 'arn:aws:s3:::Reports/q4.pdf', context: ctx }).decision).toBe('ImplicitDeny');
   });
 });
 
