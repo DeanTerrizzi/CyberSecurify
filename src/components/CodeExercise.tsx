@@ -28,7 +28,9 @@ export function PythonStatusPill() {
         <LoaderCircle className="h-3 w-3 animate-spin" /> {detail || 'Loading Python…'}
       </Badge>
     );
-  if (status === 'error') return <Badge tone="bad">{detail || 'Python unavailable'}</Badge>;
+  // Errors are full sentences, so unlike the one-line badges they must wrap on narrow phone screens.
+  if (status === 'error')
+    return <span className="inline-flex max-w-full rounded-xl border border-rose-400/25 bg-rose-500/12 px-2.5 py-1 text-xs font-semibold text-bad-ink">{detail || 'Python unavailable'}</span>;
   return <Badge>Python sleeps until you run code</Badge>;
 }
 
